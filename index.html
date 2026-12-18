@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Heykel Kaçtı! — Destek</title>
+  <meta name="description" content="Heykel Kaçtı! iPhone oyunu için resmi destek sayfası, oyun rehberi, sık sorulan sorular ve GitHub sorun bildirimi bağlantısı.">
+  <meta name="theme-color" content="#061a23">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23061a23'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%23d6a75f' stroke-width='2.5'/%3E%3Cpath d='M18 48V18h7v11h14V18h7v30h-7V36H25v12z' fill='%23f6eedc'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --petrol-950: #04131a;
+      --petrol-900: #061a23;
+      --petrol-850: #09212c;
+      --petrol-800: #0d2a37;
+      --petrol-700: #143c4d;
+      --gold-300: #ffe4a3;
+      --gold-400: #f3c674;
+      --gold-500: #d6a75f;
+      --gold-600: #a87b3c;
+      --marble-100: #fffdf8;
+      --marble-200: #f5ede0;
+      --marble-300: #e7dac3;
+      --ink-light: #f6eedc;
+      --ink-muted: #c8d7da;
+      --ink-subtle: #96b0b8;
+      --ink-dark: #0a202a;
+      --ink-dark-muted: #29444f;
+      --border-gold: rgba(214, 167, 95, 0.28);
+      --border-soft: rgba(235, 224, 204, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 14px 36px rgba(2, 10, 15, 0.36);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--petrol-900);
+      background-image:
+        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(214, 167, 95, 0.16), transparent 68%),
+        radial-gradient(circle at 85% 22%, rgba(20, 64, 82, 0.42), transparent 52%),
+        linear-gradient(180deg, var(--petrol-900) 0%, var(--petrol-950) 100%);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gold-300);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--marble-100);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-300);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--gold-300);
+      color: var(--ink-dark);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 10px;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Top navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(6, 26, 35, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--marble-200);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.01em;
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(214, 167, 95, 0.55);
+      background: linear-gradient(145deg, #133c4c, #071b24);
+      display: grid;
+      place-items: center;
+      color: var(--gold-300);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.14);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav a:hover {
+      color: var(--marble-100);
+      background: rgba(246, 238, 220, 0.07);
+    }
+
+    .nav a[aria-current="page"] {
+      color: var(--ink-dark);
+      background: linear-gradient(180deg, var(--gold-300), var(--gold-400));
+      border-color: rgba(255, 236, 179, 0.8);
+    }
+
+    /* Main layout */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px max(20px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 12px 0 32px;
+    }
+
+    .logo-wrap {
+      width: min(230px, 60vw);
+      margin: 0 auto 20px;
+      filter: drop-shadow(0 8px 18px rgba(2, 12, 18, 0.55));
+    }
+
+    .logo-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(214, 167, 95, 0.1);
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 6vw, 40px);
+      line-height: 1.18;
+      color: var(--marble-100);
+      font-weight: 700;
+    }
+
+    .lead {
+      margin: 0 auto 24px;
+      max-width: 600px;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, filter 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffdf91 0%, #eab254 100%);
+      color: #191d19;
+      border-color: #ffecba;
+      box-shadow: 0 4px 0 #8f5c25, 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-primary:hover {
+      color: #121714;
+      filter: brightness(1.04);
+    }
+
+    .btn-secondary {
+      background: var(--petrol-800);
+      color: var(--marble-100);
+      border-color: var(--border-gold);
+    }
+
+    .btn-secondary:hover {
+      background: var(--petrol-700);
+      color: var(--marble-100);
+    }
+
+    /* Marble callout card */
+    .marble-card {
+      position: relative;
+      margin: 12px 0 32px;
+      padding: 22px 22px 22px 24px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(255, 253, 248, 0.98) 0%, rgba(244, 236, 220, 0.98) 58%, rgba(235, 223, 202, 0.98) 100%);
+      color: var(--ink-dark);
+      border: 1px solid rgba(214, 167, 95, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        var(--shadow-card);
+    }
+
+    .marble-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, var(--gold-500), var(--gold-600));
+    }
+
+    .marble-card h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--ink-dark);
+    }
+
+    .marble-card p {
+      margin: 0 0 10px;
+      color: var(--ink-dark-muted);
+      font-size: 15px;
+    }
+
+    .marble-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .marble-card strong {
+      color: var(--ink-dark);
+    }
+
+    .marble-card a {
+      color: #0b3c4d;
+      font-weight: 700;
+    }
+
+    .marble-card a:hover {
+      color: #051e28;
+    }
+
+    /* Sections & dark petrol cards */
+    section.block {
+      margin: 0 0 32px;
+    }
+
+    .section-head {
+      margin: 0 0 14px;
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 4.5vw, 27px);
+      line-height: 1.25;
+      color: var(--marble-100);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(14, 44, 57, 0.92), rgba(9, 32, 43, 0.96));
+      border: 1px solid var(--border-soft);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 252, 244, 0.06),
+        0 10px 26px rgba(2, 10, 15, 0.25);
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 12px;
+      border-radius: 9px;
+      background: rgba(214, 167, 95, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--marble-100);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Hall / meta pills */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill-list li {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(6, 26, 35, 0.72);
+      border: 1px solid var(--border-gold);
+      color: var(--marble-200);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* FAQ accordions (pure HTML/CSS) */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq {
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(13, 42, 55, 0.92), rgba(9, 31, 41, 0.95));
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+
+    details.faq[open] {
+      border-color: var(--border-gold);
+    }
+
+    details.faq summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 54px;
+      padding: 15px 18px;
+      font-weight: 650;
+      font-size: 16px;
+      color: var(--marble-100);
+    }
+
+    details.faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-300);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    details.faq[open] summary::after {
+      content: "−";
+      background: rgba(214, 167, 95, 0.14);
+    }
+
+    .faq-body {
+      padding: 0 18px 18px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      border-top: 1px solid rgba(246, 238, 220, 0.08);
+    }
+
+    .faq-body p {
+      margin: 12px 0 0;
+    }
+
+    /* Report checklist card */
+    .report-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(16, 48, 62, 0.94), rgba(9, 31, 42, 0.98));
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+    }
+
+    .report-card p {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .check-list {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--marble-200);
+      font-size: 15px;
+    }
+
+    .check-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--gold-400);
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+    }
+
+    .note-inline {
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      color: var(--ink-subtle);
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--gold-300);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 0;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 4px;
+      }
+
+      .actions .btn,
+      .report-actions .btn {
+        width: 100%;
+      }
+
+      .marble-card,
+      .report-card,
+      .card {
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn,
+      .nav a,
+      details.faq {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Heykel Kaçtı! Destek Ana Sayfası">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>Heykel Kaçtı!</span>
+      </a>
+      <nav class="nav" aria-label="Sayfa gezinmesi">
+        <a href="./index.html" aria-current="page">Destek</a>
+        <a href="./gizlilik.html">Gizlilik</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" class="container">
+    <section class="hero" aria-labelledby="sayfa-basligi">
+      <div class="logo-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" class="hk-logo" viewBox="0 0 524 284" width="524" height="284" role="img" aria-label="Heykel Kaçtı!">
+          <defs>
+            <linearGradient id="hk-logo-marble" x1="12%" y1="0%" x2="88%" y2="100%">
+              <stop offset="0%" stop-color="#fffdf7"/>
+              <stop offset="32%" stop-color="#f6eedc"/>
+              <stop offset="68%" stop-color="#eadbc0"/>
+              <stop offset="100%" stop-color="#d6c09c"/>
+            </linearGradient>
+            <linearGradient id="hk-logo-petrol" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#144052"/>
+              <stop offset="48%" stop-color="#0b2a38"/>
+              <stop offset="100%" stop-color="#051721"/>
+            </linearGradient>
+            <linearGradient id="hk-logo-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d6a75f"/>
+              <stop offset="48%" stop-color="#a27236"/>
+              <stop offset="100%" stop-color="#6b471e"/>
+            </linearGradient>
+            <linearGradient id="hk-logo-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+              <stop offset="28%" stop-color="#f59e0b" stop-opacity="0.34"/>
+              <stop offset="46%" stop-color="#fde68a" stop-opacity="0.80"/>
+              <stop offset="52%" stop-color="#fffbeb" stop-opacity="0.94"/>
+              <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </linearGradient>
+            <path id="hk-logo-letters" fill-rule="evenodd" d="M3 3L37 3L37 9.5L31 16L31 46L59 46L59 16L53 9.5L53 3L87 3L87 9.5L80 16L80 94L87 100.5L87 107L53 107L53 100.5L59 94L59 62L31 62L31 94L37 100.5L37 107L3 107L3 100.5L10 94L10 16L3 9.5Z M98 3L168 3L169 27L162 27L155 19L126 19L126 46L150 46L155 41L160 41L160 66L155 66L150 61L126 61L126 91L156 91L164 82L171 82L170 107L98 107L98 100.5L105 94L105 16L98 9.5Z M177 3L211 3L211 9.5L204 16L219 48L234 16L227 9.5L227 3L261 3L261 9.5L253 16L229.5 60L229.5 94L237.5 100.5L237.5 107L200.5 107L200.5 100.5L208.5 94L208.5 60L185 16L177 9.5Z M269 3L303 3L303 9.5L297 16L297 46L324 16L318 9.5L318 3L351 3L351 9.5L344 16L316 48.5L345.5 94L353 100.5L353 107L321 107L321 100.5L327 94L304.5 59.5L297 67.5L297 94L303 100.5L303 107L269 107L269 100.5L276 94L276 16L269 9.5Z M362 3L432 3L433 27L426 27L419 19L390 19L390 46L414 46L419 41L424 41L424 66L419 66L414 61L390 61L390 91L420 91L428 82L435 82L434 107L362 107L362 100.5L369 94L369 16L362 9.5Z M446 3L481 3L481 9.5L474 16L474 90L501 90L509 79L516 79L515 107L446 107L446 100.5L453 94L453 16L446 9.5Z M29.46 135L64.99 135L63.71 141.79L56.16 148.59L50.27 179.94L82.08 148.59L77.08 141.79L78.36 135L115.15 135L113.87 141.79L105.28 148.59L69.63 182.55L89.95 230.1L98.08 236.89L96.8 243.68L63.36 243.68L64.64 236.89L72.19 230.1L55.45 194.04L46.04 202.4L40.84 230.1L45.83 236.89L44.55 243.68L9.02 243.68L10.3 236.89L18.89 230.1L34.22 148.59L28.18 141.79Z M160.6 135L176.28 135L190.27 230.1L197.36 236.89L196.08 243.68L159.5 243.68L160.78 236.89L168.85 230.1L167.03 217.56L137.25 217.56L130.71 230.1L136.22 236.89L134.95 243.68L99.94 243.68L101.22 236.89L110.33 230.1L160.6 135ZM163.69 157.47L166.33 202.93L143.34 202.93Z M308.53 140.23L304.86 165.31L297.03 165.31C295.33 154.85 286.81 150.15 274.79 150.15C258.07 150.15 245.3 165.31 240.78 189.34C236.16 213.9 243.34 228.53 261.11 228.53C273.12 228.53 282.99 223.3 289.88 214.42L295.82 221.74C285.86 235.84 274.03 243.16 260.15 244.73L257.31 251.52C265.47 252.56 269.85 257.06 267.59 263.53C265.36 269.8 255.69 273.99 243.25 273.46C237.04 273.15 232.69 271.27 230.03 268.76L234.71 261.65C238.08 263.74 241.75 264.79 246.45 264.79C251.88 264.79 255.56 263.01 256.2 260.71C256.83 258.52 253.97 257.06 247.44 256.74L246.08 256.74L250.5 244.93C223.77 243.68 210.36 223.3 216.74 189.34C223.13 155.38 246.59 133.43 277.42 133.43C289.96 133.43 299.82 136.57 308.53 140.23Z M315.79 135L399.39 135L394.47 161.13L387.16 161.13L380.47 152.24L365.32 152.24L350.68 230.1L357.76 236.89L356.49 243.68L317.82 243.68L319.1 236.89L328.74 230.1L343.37 152.24L328.22 152.24L318.19 161.13L310.87 161.13Z M412.45 135L453.2 135L451.93 141.79L441.15 149.11L426.02 229.57L434.05 236.89L432.77 243.68L392.02 243.68L393.29 236.89L404.07 229.57L419.2 149.11L411.17 141.79Z M476.39 133.96L501.47 133.96L504.24 138.66L484.06 198.75L477.76 204.49L474.17 201.36L466.33 209.72L464.4 206.06L471.85 138.66Z"/>
+            <path id="hk-logo-shard-shape" d="M461.39 224.87L470.93 218.6L475.14 221.21L482.72 217.03L488.36 225.92L481.46 243.16L466.47 247.86L456.97 240.02L457.17 230.62Z"/>
+            <clipPath id="hk-logo-clip-main"><use href="#hk-logo-letters"/></clipPath>
+            <clipPath id="hk-logo-clip-shard"><use href="#hk-logo-shard-shape"/></clipPath>
+          </defs>
+          <style>
+            .hk-logo .hk-logo-glint { opacity: 0; animation: hk-logo-sweep 1s cubic-bezier(0.25, 0.08, 0.25, 1) 0.1s 1 forwards; }
+            .hk-logo .hk-logo-shard { transform-origin: 472.67px 232.45px; animation: hk-logo-jolt 1.05s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s 1 forwards; }
+            @keyframes hk-logo-sweep {
+              0% { transform: translateX(-30px); opacity: 0; }
+              10% { opacity: 1; }
+              85% { opacity: 0.95; }
+              100% { transform: translateX(699px); opacity: 0; }
+            }
+            @keyframes hk-logo-jolt {
+              0%, 48% { transform: translate(0, 0) rotate(0deg); }
+              61% { transform: translate(2.2px, -2.5px) rotate(12deg); }
+              74% { transform: translate(-1.1px, 1.3px) rotate(-6deg); }
+              87% { transform: translate(0.5px, -0.5px) rotate(2deg); }
+              100% { transform: translate(0, 0) rotate(0deg); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .hk-logo .hk-logo-glint, .hk-logo .hk-logo-shard { animation: none; }
+            }
+          </style>
+          <g class="hk-logo-body">
+            <g fill="url(#hk-logo-petrol)" stroke="url(#hk-logo-petrol)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="3">
+              <use href="#hk-logo-letters" transform="translate(5.2 7.2)" stroke-width="5.2"/>
+              <use href="#hk-logo-letters" transform="translate(3.5 4.8)" stroke-width="5.0"/>
+              <use href="#hk-logo-letters" transform="translate(1.8 2.5)" stroke-width="4.8"/>
+              <use href="#hk-logo-letters" stroke-width="4.4"/>
+            </g>
+            <g fill="url(#hk-logo-bronze)" stroke="url(#hk-logo-bronze)" stroke-linejoin="round" stroke-miterlimit="3">
+              <use href="#hk-logo-letters" transform="translate(2.4 3.3)" stroke-width="2.1"/>
+              <use href="#hk-logo-letters" transform="translate(1.1 1.6)" stroke-width="1.7"/>
+            </g>
+            <g clip-path="url(#hk-logo-clip-main)">
+              <use href="#hk-logo-letters" fill="url(#hk-logo-marble)"/>
+              <g fill="none" stroke-linecap="round">
+                <path d="M-10 48.28 C85 25.56 170 71 265 48.28 C360 28.4 440 73.84 534 51.12" stroke="#9a825e" stroke-width="1.9" opacity="0.13"/>
+                <path d="M-10 102.24 C115 122.12 215 82.36 330 107.92 C420 127.8 480 90.88 534 113.6" stroke="#9a825e" stroke-width="1.9" opacity="0.13"/>
+                <path d="M-10 190.28 C105 167.56 200 218.68 315 193.12 C410 170.4 475 215.84 534 187.44" stroke="#9a825e" stroke-width="1.9" opacity="0.13"/>
+                <path d="M-10 244.24 C130 261.28 250 227.2 370 252.76 C450 266.96 500 235.72 534 247.08" stroke="#9a825e" stroke-width="1.9" opacity="0.13"/>
+                <path d="M-10 44.02 C85 21.3 170 66.74 265 44.02 C360 24.14 440 69.58 534 46.86" stroke="#ffffff" stroke-width="1.2" opacity="0.26"/>
+                <path d="M-10 186.02 C105 163.3 200 214.42 315 188.86 C410 166.14 475 211.58 534 183.18" stroke="#ffffff" stroke-width="1.2" opacity="0.26"/>
+              </g>
+              <use href="#hk-logo-letters" fill="none" stroke="#fffef8" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="3" transform="translate(1.8 1.9)" opacity="0.85"/>
+              <use href="#hk-logo-letters" fill="none" stroke="#8a7048" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="3" transform="translate(-1.9 -2.1)" opacity="0.48"/>
+              <use href="#hk-logo-letters" fill="none" stroke="#163c4a" stroke-width="1.4" stroke-linejoin="round" opacity="0.48"/>
+              <g class="hk-logo-glint">
+                <rect x="-92" y="-25" width="70" height="334" fill="url(#hk-logo-amber)" transform="skewX(-20)"/>
+              </g>
+            </g>
+          </g>
+          <g class="hk-logo-shard">
+            <g fill="url(#hk-logo-petrol)" stroke="url(#hk-logo-petrol)" stroke-linejoin="miter" stroke-linecap="round" stroke-miterlimit="3">
+              <use href="#hk-logo-shard-shape" transform="translate(5.2 7.2)" stroke-width="5.2"/>
+              <use href="#hk-logo-shard-shape" transform="translate(3.5 4.8)" stroke-width="5.0"/>
+              <use href="#hk-logo-shard-shape" transform="translate(1.8 2.5)" stroke-width="4.8"/>
+              <use href="#hk-logo-shard-shape" stroke-width="4.4"/>
+            </g>
+            <g fill="url(#hk-logo-bronze)" stroke="url(#hk-logo-bronze)" stroke-linejoin="miter" stroke-miterlimit="3">
+              <use href="#hk-logo-shard-shape" transform="translate(2.4 3.3)" stroke-width="2.1"/>
+              <use href="#hk-logo-shard-shape" transform="translate(1.1 1.6)" stroke-width="1.7"/>
+            </g>
+            <g clip-path="url(#hk-logo-clip-shard)">
+              <use href="#hk-logo-shard-shape" fill="url(#hk-logo-marble)"/>
+              <path d="M-10 244.24 C130 261.28 250 227.2 370 252.76 C450 266.96 500 235.72 534 247.08" fill="none" stroke="#9a825e" stroke-width="1.9" stroke-linecap="round" opacity="0.13"/>
+              <use href="#hk-logo-shard-shape" fill="none" stroke="#fffef8" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="3" transform="translate(1.8 1.9)" opacity="0.85"/>
+              <use href="#hk-logo-shard-shape" fill="none" stroke="#8a7048" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="3" transform="translate(-1.9 -2.1)" opacity="0.48"/>
+              <use href="#hk-logo-shard-shape" fill="none" stroke="#163c4a" stroke-width="1.4" stroke-linejoin="round" opacity="0.48"/>
+              <path d="M461.39 224.87L470.93 218.6L475.14 221.21L482.72 217.03L474.61 229.57L463.67 232.19L457.17 230.62Z" fill="#fffef9" opacity="0.52"/>
+              <path d="M488.36 225.92L481.46 243.16L466.47 247.86L473.83 233.75L480.98 229.05Z" fill="#8f754d" opacity="0.34"/>
+              <g class="hk-logo-glint">
+                <rect x="-92" y="-25" width="70" height="334" fill="url(#hk-logo-amber)" transform="skewX(-20)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <p class="eyebrow">iPhone Oyunu · Destek Merkezi</p>
+      <h1 id="sayfa-basligi">Işık gelince don, müzeden kaç</h1>
+      <p class="lead">
+        Heykel Kaçtı! tamamen çevrimdışı, tek elle oynanan 3B bir gece müzesi kaçış oyunudur.
+        Kontroller, sık sorulan sorular ve sorun bildirimi için aşağıdaki bilgileri inceleyebilirsiniz.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/hknkuvan/heykel-kacti-support/issues/new" target="_blank" rel="noopener noreferrer">
+          GitHub Üzerinden Destek Talebi Aç
+        </a>
+        <a class="btn btn-secondary" href="./gizlilik.html">
+          Gizlilik Politikası
+        </a>
+      </div>
+    </section>
+
+    <aside class="marble-card" aria-labelledby="destek-uyari-baslik">
+      <h2 id="destek-uyari-baslik">Destek Kanalı Hakkında Önemli Bilgi</h2>
+      <p>
+        Heykel Kaçtı! için hata bildirimleri ve öneriler
+        <a href="https://github.com/hknkuvan/heykel-kacti-support/issues/new" target="_blank" rel="noopener noreferrer">GitHub Destek Sayfası</a>
+        üzerinden alınır. Yeni bir bildirim açabilmek için <strong>GitHub hesabı gerekir</strong>.
+      </p>
+      <p>
+        Bu destek alanı <strong>herkese açıktır</strong>; paylaştığınız başlık, metin ve görseller herkes tarafından görülebilir.
+        Gizliliğinizi korumak için lütfen <strong>kişisel bilgi</strong> (ad-soyad, iletişim bilgisi, konum veya kişisel veri içeren ekran görüntüsü) paylaşmayın.
+      </p>
+    </aside>
+
+    <section class="block" aria-labelledby="rehber-baslik">
+      <div class="section-head">
+        <span class="section-kicker">Hızlı Rehber</span>
+        <h2 id="rehber-baslik">Nasıl Oynanır?</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-num" aria-hidden="true">01</span>
+          <h3>Koş ve Yön Ver</h3>
+          <p>
+            Koşmak için ekrana basılı tutun. Bekçi fenerlerinden uzaklaşmak için parmağınızı sağa veya sola sürükleyin.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-num" aria-hidden="true">02</span>
+          <h3>Fenerde Don</h3>
+          <p>
+            Işık yaklaşırken parmağınızı kaldırın ve heykel pozunda kalın. Ayak altındaki halka ışık alanından çıkmadan hareket etmeyin.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-num" aria-hidden="true">03</span>
+          <h3>Salonları Aş</h3>
+          <p>
+            Dört salonu sırayla geçin, en iyi sürenizi kaydedin ve Heykel Galerisi’nde yeni heykellerin kilidini açın.
+          </p>
+        </article>
+      </div>
+
+      <ul class="pill-list" aria-label="Oyundaki dört müze salonu">
+        <li>01 · Mermer Salon</li>
+        <li>02 · Cam Galeri</li>
+        <li>03 · Bakım Koridoru</li>
+        <li>04 · Açık Avlu</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="sss-baslik">
+      <div class="section-head">
+        <span class="section-kicker">Yardım</span>
+        <h2 id="sss-baslik">Sık Sorulan Sorular</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Oyun internet bağlantısı, hesap veya ödeme gerektiriyor mu?</summary>
+          <div class="faq-body">
+            <p>
+              Hayır. Heykel Kaçtı! tamamen çevrimdışı oynanır. Oyun içinde hesap oluşturma, oturum açma, reklam veya uygulama içi satın alma bulunmaz.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>İlerlemem nasıl kaydedilir ve nasıl silebilirim?</summary>
+          <div class="faq-body">
+            <p>
+              Açılan salonlar, en iyi süreler, seçili heykel ve müzik/ses/titreşim tercihleri yalnızca iPhone cihazınızda yerel olarak saklanır. Bir bölümden yarıda çıkarsanız sonraki açılışta o bölümün başından devam edersiniz.
+            </p>
+            <p>
+              Ses ve titreşim tercihlerini oyun içindeki <strong>Ayarlar</strong> menüsünden değiştirebilirsiniz. Tüm yerel ilerlemeyi ve kayıtları sıfırlamak için uygulamayı iPhone’unuzdan kaldırıp yeniden yükleyebilirsiniz.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Balerin ve Taş Aslan heykelleri nasıl açılır?</summary>
+          <div class="faq-body">
+            <p>
+              Oyuna <strong>Küçük Kaçak</strong> ile başlarsınız. <strong>Cam Galeri</strong> tamamlandığında <strong>Balerin</strong>, <strong>Açık Avlu</strong> tamamlandığında <strong>Taş Aslan</strong> açılır. Açılan heykelleri ana menüdeki <strong>Heykeller</strong> ekranından inceleyip seçebilirsiniz. Tüm karakterler aynı hareket ve algılama kurallarını kullanır.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Ses, müzik veya titreşim çalışmıyorsa ne yapmalıyım?</summary>
+          <div class="faq-body">
+            <p>
+              Öncelikle oyun içindeki <strong>Ayarlar</strong> ekranında Müzik, Ses efektleri ve Titreşim seçeneklerinin <strong>Açık</strong> olduğundan emin olun. Ardından iPhone’unuzun sessiz anahtarını, ses düzeyini ve iOS <em>Ayarlar &gt; Ses ve Dokunuş</em> bölümündeki sistem titreşim ayarlarını kontrol edin.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Güvenlik Kamerası tekrarı gerçek kamera kullanır mı?</summary>
+          <div class="faq-body">
+            <p>
+              Hayır. Salon sonunda izlenen Güvenlik Kamerası tekrarı yalnızca o koşu sırasındaki oyun içi sahnenin yerel bir tekrar oynatımıdır. Uygulama iPhone kamerasına, mikrofonuna veya fotoğraf arşivinize erişmez.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Oyun açılmıyor, takılıyor veya düşük kare hızında çalışıyor.</summary>
+          <div class="faq-body">
+            <p>
+              Uygulama açılışta hata verirse ekrandaki yeniden deneme alanına dokunun veya uygulamayı tamamen kapatıp tekrar açın. Arka planda yoğun çalışan uygulamaları kapatmak ve Düşük Güç Modu’nu devre dışı bırakmak akıcılığı artırabilir. Sorun sürerse aşağıdaki bağlantıdan teknik detaylarla bildirebilirsiniz.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="bildirim-baslik">
+      <div class="section-head">
+        <span class="section-kicker">Sorun Bildirimi</span>
+        <h2 id="bildirim-baslik">Hata veya Öneri İletme</h2>
+      </div>
+
+      <div class="report-card">
+        <p>
+          Karşılaştığınız bir hatayı daha hızlı inceleyebilmemiz için bildirim açarken kişisel bilgi eklemeden şu teknik bilgileri yazmanız yeterlidir:
+        </p>
+
+        <ul class="check-list">
+          <li>iPhone modeli ve kurulu iOS sürümü (ör. iPhone 15, iOS 18)</li>
+          <li>Sorunun yaşandığı salon veya ekran (ör. Cam Galeri, Heykel Galerisi, Ayarlar)</li>
+          <li>Sorunu tekrar etmek için kısa adımlar ve gördüğünüz davranış</li>
+          <li>Varsa yalnızca oyun ekranını gösteren, kişisel bilgi içermeyen bir ekran görüntüsü</li>
+        </ul>
+
+        <div class="report-actions">
+          <a class="btn btn-primary" href="https://github.com/hknkuvan/heykel-kacti-support/issues/new" target="_blank" rel="noopener noreferrer">
+            Yeni GitHub Bildirimi Oluştur
+          </a>
+          <span class="note-inline">GitHub hesabı gerekir · Herkese açıktır, kişisel bilgi paylaşmayın.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Heykel Kaçtı! · iPhone için çevrimdışı 3B oyun · Hakan Kuvan</div>
+      <div class="footer-links">
+        <a href="./gizlilik.html">Gizlilik Politikası</a>
+        <a href="https://github.com/hknkuvan/heykel-kacti-support/issues/new" target="_blank" rel="noopener noreferrer">GitHub Destek</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
